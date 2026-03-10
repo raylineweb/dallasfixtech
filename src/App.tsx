@@ -3,7 +3,6 @@ import { DottedSurface } from '@/components/ui/dotted-surface';
 import { LogoCloud } from '@/components/ui/logo-cloud-4';
 import { BentoCard, BentoGrid } from '@/components/ui/bento-grid';
 import { OfferCarousel } from '@/components/ui/offer-carousel';
-import { GlobeSection } from '@/components/ui/globe';
 import { TestimonialsMarquee } from '@/components/ui/testimonials-marquee';
 import { SiteFooter } from '@/components/sections/site-footer';
 import {
@@ -14,12 +13,34 @@ import {
   Smartphone,
 } from 'lucide-react';
 
-// ── Brand Logos ───────────────────────────────────────────
+// ── Brand Logos — expanded with mobile + computer brands ──
 const brandLogos = [
+  // PC / Laptop
   {
     src: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
     alt: 'Apple',
   },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg',
+    alt: 'Microsoft',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg',
+    alt: 'HP',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg',
+    alt: 'Lenovo',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg',
+    alt: 'Dell',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/ASUS_Logo.svg',
+    alt: 'ASUS',
+  },
+  // Mobile
   {
     src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg',
     alt: 'Samsung',
@@ -29,30 +50,41 @@ const brandLogos = [
     alt: 'Google',
   },
   {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg',
-    alt: 'Microsoft',
-  },
-  {
     src: 'https://upload.wikimedia.org/wikipedia/commons/2/20/LG_symbol.svg',
     alt: 'LG',
   },
   {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg',
-    alt: 'Dell',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg',
+    alt: 'Sony',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/2/28/Motorola_logo.svg',
+    alt: 'Motorola',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Acer_2011.svg',
+    alt: 'Acer',
   },
 ];
 
-// ── Services Bento ────────────────────────────────────────
+// ── Services Bento ─ with real Unsplash images ────────────
 const services = [
   {
     Icon: Cpu,
     name: 'Hardware Repair',
     description:
-      'Expert diagnosis and repair of motherboards, batteries, charging ports, buttons, and all physical components across iPhones, Samsungs, and PCs.',
+      'Expert diagnosis and repair of motherboards, batteries, charging ports, and all physical components across iPhones, Samsungs, and PCs.',
     href: '#contact',
     cta: 'Get a Quote',
     background: (
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-transparent" />
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&auto=format&fit=crop&q=60"
+          alt="Circuit board hardware repair"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-zinc-900/60 to-zinc-900" />
+      </div>
     ),
     className: 'lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3',
   },
@@ -60,11 +92,18 @@ const services = [
     Icon: HardDrive,
     name: 'Data Recovery',
     description:
-      'Professional recovery of photos, contacts, files and critical data from damaged, water-logged, or failed drives and devices.',
+      'Professional recovery of photos, contacts, and critical data from damaged, water-logged, or failed drives and devices.',
     href: '#contact',
     cta: 'Recover My Data',
     background: (
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-transparent" />
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=700&auto=format&fit=crop&q=60"
+          alt="Hard drive data recovery"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-zinc-900/60 to-zinc-900" />
+      </div>
     ),
     className: 'lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3',
   },
@@ -72,11 +111,18 @@ const services = [
     Icon: Shield,
     name: 'Software Repair',
     description:
-      'Virus removal, OS reinstallation, factory resets, software unlock, and system optimization to get your device running like new.',
+      'Virus removal, OS reinstall, factory resets, and system optimization to get your device running like new.',
     href: '#contact',
     cta: 'Fix My Software',
     background: (
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-transparent" />
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=60"
+          alt="Software code on screen"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-zinc-900/60 to-zinc-900" />
+      </div>
     ),
     className: 'lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4',
   },
@@ -84,11 +130,18 @@ const services = [
     Icon: Monitor,
     name: 'IT Support',
     description:
-      'On-site and remote IT support, network setup, printer configuration, and business tech solutions for Dallas-area companies.',
+      'On-site and remote IT support, network setup, and business tech solutions for Dallas-area companies.',
     href: '#contact',
     cta: 'Get Support',
     background: (
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-900/20 via-transparent to-transparent" />
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=60"
+          alt="IT server room support"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-amber-900/40 via-zinc-900/60 to-zinc-900" />
+      </div>
     ),
     className: 'lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2',
   },
@@ -96,11 +149,18 @@ const services = [
     Icon: Smartphone,
     name: 'Screen Replacement',
     description:
-      'Same-day OEM-quality screen replacements for iPhone, Samsung Galaxy, Google Pixel, and most major Android devices.',
+      'Same-day OEM-quality screen replacements for iPhone, Samsung Galaxy, Google Pixel, and most Android devices.',
     href: '#contact',
     cta: 'Book a Repair',
     background: (
-      <div className="absolute inset-0 bg-gradient-to-br from-rose-900/20 via-transparent to-transparent" />
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&auto=format&fit=crop&q=60"
+          alt="Phone screen replacement"
+          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-rose-900/40 via-zinc-900/60 to-zinc-900" />
+      </div>
     ),
     className: 'lg:col-start-3 lg:col-end-3 lg:row-start-2 lg:row-end-4',
   },
@@ -114,11 +174,7 @@ function App() {
       {/* ── ANIMATED DOT BACKGROUND ──────────────────────────────── */}
       <DottedSurface />
 
-      {/* ════════════════════════════════════════════════════════════
-          PHASE 1 — TOP HALF
-      ════════════════════════════════════════════════════════════ */}
-
-      {/* ── HERO ───────────────────────────────────────────────────── */}
+      {/* ── HERO ──────────────────────────────────────────────────── */}
       <section className="relative flex min-h-screen flex-col items-center justify-center px-4 text-center">
         <div
           aria-hidden="true"
@@ -165,7 +221,7 @@ function App() {
         </div>
       </section>
 
-      {/* ── BRAND TRUST / LOGO CLOUD ─────────────────────────────── */}
+      {/* ── BRAND TRUST / LOGO CLOUD (expanded) ───────────────────── */}
       <section className="relative border-t border-zinc-800/50 px-4 py-4">
         <LogoCloud
           logos={brandLogos}
@@ -186,8 +242,7 @@ function App() {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-zinc-400">
               From cracked screens to complex data recovery, our certified
-              technicians have you covered — fast, reliable, and backed by a
-              90-day warranty.
+              technicians have you covered — fast, reliable, backed by a 90-day warranty.
             </p>
           </div>
 
@@ -199,17 +254,10 @@ function App() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════════
-          PHASE 2 — BOTTOM HALF
-      ════════════════════════════════════════════════════════════ */}
-
       {/* ── OFFER CAROUSEL ───────────────────────────────────────── */}
       <div className="border-t border-zinc-800/50">
         <OfferCarousel />
       </div>
-
-      {/* ── GLOBE / COVERAGE AREA ────────────────────────────────── */}
-      <GlobeSection />
 
       {/* ── TESTIMONIALS MARQUEE ─────────────────────────────────── */}
       <TestimonialsMarquee />
@@ -218,13 +266,16 @@ function App() {
       <SiteFooter />
 
       {/* ── RAYLINE STUDIO WATERMARK ─────────────────────────────── */}
-      <div
-        className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/60 backdrop-blur-md shadow-lg shadow-black/30 select-none"
+      <a
+        href="https://raylineweb.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/60 backdrop-blur-md shadow-lg shadow-black/30 select-none transition hover:border-purple-500/30 hover:text-white/80"
         aria-label="Demo built by Rayline Studio"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
         Demo by Rayline Studio
-      </div>
+      </a>
     </div>
   );
 }

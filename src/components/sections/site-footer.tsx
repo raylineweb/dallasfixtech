@@ -163,7 +163,7 @@ export function SiteFooter() {
                         <p className="text-xs text-zinc-600">
                             Redesigned by{' '}
                             <a
-                                href="https://raylinestudio.com"
+                                href="https://raylineweb.github.io/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="font-medium text-purple-500 hover:text-purple-400 transition"

@@ -22,8 +22,9 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
         const AMOUNTX = 40;
         const AMOUNTY = 60;
 
+        // Scene setup — match reference exactly
         const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog(0x000000, 2000, 10000);
+        scene.fog = new THREE.Fog(0x09090b, 2000, 10000); // zinc-950 to match bg
 
         const camera = new THREE.PerspectiveCamera(
             60,
@@ -39,10 +40,11 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
         });
         renderer.setPixelRatio(window.devicePixelRatio);
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setClearColor(0x000000, 0);
+        renderer.setClearColor(0x09090b, 0); // transparent bg
 
         containerRef.current.appendChild(renderer.domElement);
 
+        // Build particle geometry
         const geometry = new THREE.BufferGeometry();
         const positions: number[] = [];
         const colors: number[] = [];
@@ -52,8 +54,8 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
                 const x = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
                 const z = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
                 positions.push(x, 0, z);
-                // Neon purple dots
-                colors.push(0.66, 0.33, 0.97);
+                // Soft purple-white dots (normalized 0-1 for THREE vertex colors)
+                colors.push(0.78, 0.72, 1.0); // slight lavender tint
             }
         }
 
@@ -61,13 +63,17 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
             'position',
             new THREE.Float32BufferAttribute(positions, 3),
         );
-        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        geometry.setAttribute(
+            'color',
+            new THREE.Float32BufferAttribute(colors, 3),
+        );
 
+        // Match reference params: size 8, opacity 0.8
         const material = new THREE.PointsMaterial({
-            size: 6,
+            size: 8,
             vertexColors: true,
             transparent: true,
-            opacity: 0.5,
+            opacity: 0.8,
             sizeAttenuation: true,
         });
 
@@ -87,6 +93,7 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
             for (let ix = 0; ix < AMOUNTX; ix++) {
                 for (let iy = 0; iy < AMOUNTY; iy++) {
                     const index = i * 3;
+                    // Animate Y with dual sine waves — matches reference exactly
                     posArr[index + 1] =
                         Math.sin((ix + count) * 0.3) * 50 +
                         Math.sin((iy + count) * 0.5) * 50;
@@ -134,7 +141,7 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
                 });
                 sceneRef.current.renderer.dispose();
                 const container = containerRef.current;
-                if (container && sceneRef.current.renderer.domElement) {
+                if (container && sceneRef.current.renderer.domElement.parentNode === container) {
                     container.removeChild(sceneRef.current.renderer.domElement);
                 }
             }
