@@ -2,6 +2,10 @@ import './index.css';
 import { DottedSurface } from '@/components/ui/dotted-surface';
 import { LogoCloud } from '@/components/ui/logo-cloud-4';
 import { BentoCard, BentoGrid } from '@/components/ui/bento-grid';
+import { OfferCarousel } from '@/components/ui/offer-carousel';
+import { GlobeSection } from '@/components/ui/globe';
+import { TestimonialsMarquee } from '@/components/ui/testimonials-marquee';
+import { SiteFooter } from '@/components/sections/site-footer';
 import {
   Cpu,
   HardDrive,
@@ -10,7 +14,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 
-// Brand logos using simple SVG text renders (inline SVGs as data URLs)
+// ── Brand Logos ───────────────────────────────────────────
 const brandLogos = [
   {
     src: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
@@ -38,6 +42,7 @@ const brandLogos = [
   },
 ];
 
+// ── Services Bento ────────────────────────────────────────
 const services = [
   {
     Icon: Cpu,
@@ -49,8 +54,7 @@ const services = [
     background: (
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-transparent" />
     ),
-    className:
-      'lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3',
+    className: 'lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3',
   },
   {
     Icon: HardDrive,
@@ -102,27 +106,30 @@ const services = [
   },
 ];
 
+// ── App ───────────────────────────────────────────────────
 function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-zinc-950 text-white dark">
-      {/* Animated dotted background */}
+
+      {/* ── ANIMATED DOT BACKGROUND ──────────────────────────────── */}
       <DottedSurface />
 
-      {/* ── HERO SECTION ─────────────────────────────────────────── */}
+      {/* ════════════════════════════════════════════════════════════
+          PHASE 1 — TOP HALF
+      ════════════════════════════════════════════════════════════ */}
+
+      {/* ── HERO ───────────────────────────────────────────────────── */}
       <section className="relative flex min-h-screen flex-col items-center justify-center px-4 text-center">
-        {/* Glow ring behind text */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[100px]"
         />
 
-        {/* Badge */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-sm font-medium text-purple-300 backdrop-blur-sm">
           <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse" />
           Phase 0 Demo · Dallas, TX
         </div>
 
-        {/* Hero headline */}
         <h1 className="relative mb-4 bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-6xl font-black tracking-tight text-transparent sm:text-7xl md:text-8xl lg:text-9xl">
           Dallas
           <br />
@@ -131,14 +138,12 @@ function App() {
           </span>
         </h1>
 
-        {/* Sub-headline */}
         <p className="mb-10 max-w-xl text-lg text-zinc-400 sm:text-xl">
           Certified iPhone, Samsung, &amp; PC Repair —{' '}
           <span className="text-purple-300 font-medium">Same Day Service</span> in
           Dallas, TX
         </p>
 
-        {/* CTAs */}
         <div className="flex flex-col gap-3 sm:flex-row">
           <a
             href="#services"
@@ -154,7 +159,6 @@ function App() {
           </a>
         </div>
 
-        {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-600">
           <span className="text-xs uppercase tracking-widest">Scroll</span>
           <div className="h-6 w-px bg-gradient-to-b from-zinc-600 to-transparent" />
@@ -173,7 +177,6 @@ function App() {
       {/* ── SERVICES BENTO GRID ──────────────────────────────────── */}
       <section id="services" className="relative px-4 py-24 md:px-8 lg:px-16">
         <div className="mx-auto max-w-6xl">
-          {/* Section header */}
           <div className="mb-14 text-center">
             <p className="mb-2 text-sm font-medium uppercase tracking-widest text-purple-400">
               What We Do
@@ -196,10 +199,23 @@ function App() {
         </div>
       </section>
 
-      {/* ── FOOTER SPACER ────────────────────────────────────────── */}
-      <footer className="border-t border-zinc-800/50 py-10 text-center text-sm text-zinc-600">
-        © 2025 Dallas Fix Tech. All rights reserved.
-      </footer>
+      {/* ════════════════════════════════════════════════════════════
+          PHASE 2 — BOTTOM HALF
+      ════════════════════════════════════════════════════════════ */}
+
+      {/* ── OFFER CAROUSEL ───────────────────────────────────────── */}
+      <div className="border-t border-zinc-800/50">
+        <OfferCarousel />
+      </div>
+
+      {/* ── GLOBE / COVERAGE AREA ────────────────────────────────── */}
+      <GlobeSection />
+
+      {/* ── TESTIMONIALS MARQUEE ─────────────────────────────────── */}
+      <TestimonialsMarquee />
+
+      {/* ── FOOTER ───────────────────────────────────────────────── */}
+      <SiteFooter />
 
       {/* ── RAYLINE STUDIO WATERMARK ─────────────────────────────── */}
       <div
