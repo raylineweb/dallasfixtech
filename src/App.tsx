@@ -13,61 +13,24 @@ import {
   Smartphone,
 } from 'lucide-react';
 
-// ── Brand Logos — expanded with mobile + computer brands ──
+// ── Brand Logos — Simple Icons CDN (reliable, monochrome-ready) ──
+// All come as flat SVGs; our logo-cloud applies brightness-0 invert for white
 const brandLogos = [
-  // PC / Laptop
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
-    alt: 'Apple',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg',
-    alt: 'Microsoft',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg',
-    alt: 'HP',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg',
-    alt: 'Lenovo',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg',
-    alt: 'Dell',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/ASUS_Logo.svg',
-    alt: 'ASUS',
-  },
-  // Mobile
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg',
-    alt: 'Samsung',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg',
-    alt: 'Google',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/20/LG_symbol.svg',
-    alt: 'LG',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg',
-    alt: 'Sony',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/2/28/Motorola_logo.svg',
-    alt: 'Motorola',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Acer_2011.svg',
-    alt: 'Acer',
-  },
+  { src: 'https://cdn.simpleicons.org/apple/ffffff', alt: 'Apple' },
+  { src: 'https://cdn.simpleicons.org/samsung/ffffff', alt: 'Samsung' },
+  { src: 'https://cdn.simpleicons.org/google/ffffff', alt: 'Google' },
+  { src: 'https://cdn.simpleicons.org/microsoft/ffffff', alt: 'Microsoft' },
+  { src: 'https://cdn.simpleicons.org/lg/ffffff', alt: 'LG' },
+  { src: 'https://cdn.simpleicons.org/dell/ffffff', alt: 'Dell' },
+  { src: 'https://cdn.simpleicons.org/hp/ffffff', alt: 'HP' },
+  { src: 'https://cdn.simpleicons.org/lenovo/ffffff', alt: 'Lenovo' },
+  { src: 'https://cdn.simpleicons.org/asus/ffffff', alt: 'ASUS' },
+  { src: 'https://cdn.simpleicons.org/sony/ffffff', alt: 'Sony' },
+  { src: 'https://cdn.simpleicons.org/motorola/ffffff', alt: 'Motorola' },
+  { src: 'https://cdn.simpleicons.org/acer/ffffff', alt: 'Acer' },
 ];
 
-// ── Services Bento ─ with real Unsplash images ────────────
+// ── Services Bento — images at 40% opacity for clear visibility ──
 const services = [
   {
     Icon: Cpu,
@@ -79,11 +42,11 @@ const services = [
     background: (
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&auto=format&fit=crop&q=60"
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&auto=format&fit=crop&q=80"
           alt="Circuit board hardware repair"
-          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-zinc-900/60 to-zinc-900" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
       </div>
     ),
     className: 'lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3',
@@ -98,11 +61,11 @@ const services = [
     background: (
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=700&auto=format&fit=crop&q=60"
+          src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=700&auto=format&fit=crop&q=80"
           alt="Hard drive data recovery"
-          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-zinc-900/60 to-zinc-900" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
       </div>
     ),
     className: 'lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3',
@@ -117,11 +80,11 @@ const services = [
     background: (
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=60"
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&auto=format&fit=crop&q=80"
           alt="Software code on screen"
-          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-zinc-900/60 to-zinc-900" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
       </div>
     ),
     className: 'lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4',
@@ -136,11 +99,11 @@ const services = [
     background: (
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=60"
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80"
           alt="IT server room support"
-          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-900/40 via-zinc-900/60 to-zinc-900" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
       </div>
     ),
     className: 'lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2',
@@ -155,11 +118,11 @@ const services = [
     background: (
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&auto=format&fit=crop&q=60"
+          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&auto=format&fit=crop&q=80"
           alt="Phone screen replacement"
-          className="absolute inset-0 h-full w-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-900/40 via-zinc-900/60 to-zinc-900" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
       </div>
     ),
     className: 'lg:col-start-3 lg:col-end-3 lg:row-start-2 lg:row-end-4',
@@ -169,9 +132,13 @@ const services = [
 // ── App ───────────────────────────────────────────────────
 function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-zinc-950 text-white dark">
+    // KEY FIX: NO bg-zinc-950 here — body CSS handles the base dark bg.
+    // Without this, the fixed DottedSurface canvas (z-index: -10) was being
+    // painted OVER by this wrapper's background-color, hiding it entirely.
+    <div className="relative min-h-screen overflow-x-hidden text-white dark">
 
       {/* ── ANIMATED DOT BACKGROUND ──────────────────────────────── */}
+      {/* Fixed canvas at z-index:-10, visible because wrapper has no bg */}
       <DottedSurface />
 
       {/* ── HERO ──────────────────────────────────────────────────── */}
@@ -203,7 +170,7 @@ function App() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <a
             href="#services"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-900/40 transition hover:bg-purple-500 hover:shadow-purple-700/40 active:scale-95"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-purple-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-900/40 transition hover:bg-purple-500 active:scale-95"
           >
             View Services
           </a>
@@ -221,8 +188,8 @@ function App() {
         </div>
       </section>
 
-      {/* ── BRAND TRUST / LOGO CLOUD (expanded) ───────────────────── */}
-      <section className="relative border-t border-zinc-800/50 px-4 py-4">
+      {/* ── BRAND TRUST / LOGO CLOUD ─────────────────────────────── */}
+      <section className="relative border-t border-zinc-800/50 bg-zinc-950/70 px-4 py-4 backdrop-blur-sm">
         <LogoCloud
           logos={brandLogos}
           title="We Service The World's Most Popular Brands"
@@ -231,7 +198,7 @@ function App() {
       </section>
 
       {/* ── SERVICES BENTO GRID ──────────────────────────────────── */}
-      <section id="services" className="relative px-4 py-24 md:px-8 lg:px-16">
+      <section id="services" className="relative bg-zinc-950/70 px-4 py-24 backdrop-blur-sm md:px-8 lg:px-16">
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center">
             <p className="mb-2 text-sm font-medium uppercase tracking-widest text-purple-400">
@@ -255,7 +222,7 @@ function App() {
       </section>
 
       {/* ── OFFER CAROUSEL ───────────────────────────────────────── */}
-      <div className="border-t border-zinc-800/50">
+      <div className="border-t border-zinc-800/50 bg-zinc-950/70 backdrop-blur-sm">
         <OfferCarousel />
       </div>
 
@@ -265,12 +232,12 @@ function App() {
       {/* ── FOOTER ───────────────────────────────────────────────── */}
       <SiteFooter />
 
-      {/* ── RAYLINE STUDIO WATERMARK ─────────────────────────────── */}
+      {/* ── RAYLINE STUDIO WATERMARK (links to raylineweb.github.io) */}
       <a
         href="https://raylineweb.github.io/"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/60 backdrop-blur-md shadow-lg shadow-black/30 select-none transition hover:border-purple-500/30 hover:text-white/80"
+        className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 py-2 text-xs font-medium text-white/60 backdrop-blur-md shadow-lg transition hover:border-purple-500/30 hover:text-white/80"
         aria-label="Demo built by Rayline Studio"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />

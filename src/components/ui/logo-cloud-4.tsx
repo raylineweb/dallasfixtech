@@ -38,7 +38,7 @@ export function LogoCloud({ logos, title, subtitle }: LogoCloudProps) {
                         >
                             <img
                                 alt={logo.alt}
-                                className="pointer-events-none h-6 select-none brightness-0 invert opacity-60 hover:opacity-100 transition-opacity duration-300 md:h-8"
+                                className="pointer-events-none h-6 select-none opacity-60 hover:opacity-100 transition-opacity duration-300 md:h-8"
                                 height="auto"
                                 loading="lazy"
                                 src={logo.src}
